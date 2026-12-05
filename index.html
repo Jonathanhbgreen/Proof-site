@@ -6,6 +6,22 @@
 <title>Proof | The non-caffeinated focus &amp; productivity drink</title>
 <meta name="description" content="Proof is a non-caffeinated focus and productivity drink with fully disclosed ingredients.">
 <link rel="stylesheet" href="style.css">
+<style>
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.advisor{background:var(--card);border-radius:28px;padding:40px;margin-top:8px}
+.advisor .eyebrow{margin-bottom:6px}
+.advisor h2{line-height:1.2}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:24px 0 26px}
+.step{background:#fff;border-radius:20px;padding:22px}
+.step b{display:flex;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;margin-bottom:10px;font-size:.95rem}
+.step h3{font-size:1.05rem;margin-bottom:4px}.step p{color:var(--mute);font-size:.93rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips em{font-style:normal;font-size:.88rem;color:var(--mute);align-self:center;margin-right:2px}
+.chips span{background:#fff;border:1px solid #ece6dc;border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--mute)}
+@media(max-width:560px){header.top{padding:14px 5vw}.top .btn.small{display:none}.pills a{white-space:nowrap;padding:8px 14px}.logo{font-size:1.5rem}.advisor{padding:26px}}
+</style>
 </head>
 <body data-flavor="peach">
 <header class="top">
@@ -20,7 +36,10 @@
     <p class="eyebrow">Non-caffeinated focus, coming soon</p>
     <h1>The non-caffeinated focus &amp; productivity drink.</h1>
     <p class="lead">A focus drink for late study sessions, second-wind afternoons, and anyone who has already had their caffeine for the day. Fully disclosed ingredients. Zero caffeine.</p>
-    <a class="btn" href="about.html">Learn more about Proof</a>
+    <div class="cta">
+      <button class="btn" type="button" data-open-advisor>Find your flavor</button>
+      <a class="btn ghost" href="about.html">Learn more about Proof</a>
+    </div>
   </div>
   <div class="video">
     <video autoplay muted loop playsinline preload="auto"><source src="proof-video.mp4" type="video/mp4"></video>
@@ -56,6 +75,21 @@
   </div>
 </section>
 
+<section>
+  <div class="advisor">
+    <p class="eyebrow">Proof Focus Advisor</p>
+    <h2>Not sure which flavor? Ask the Advisor.</h2>
+    <p class="sub">Our AI advisor answers only from Proof&rsquo;s own product information. Tell it what you&rsquo;re getting ready for and it suggests a flavor and when to drink it.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Pick your situation</h3><p>Late-night study, morning class, afternoon slump or a long deep-work block.</p></div>
+      <div class="step"><b>2</b><h3>Add your details</h3><p>Say how much caffeine you&rsquo;ve had, plus anything else in your own words.</p></div>
+      <div class="step"><b>3</b><h3>Get your pick</h3><p>One flavor, when to drink it and why. Then rate it to help shape the pilot.</p></div>
+    </div>
+    <div class="chips"><em>Try telling it:</em><span>&ldquo;Paper due at 2am&rdquo;</span><span>&ldquo;Already had a coffee&rdquo;</span><span>&ldquo;I&rsquo;m caffeine-sensitive&rdquo;</span></div>
+    <button class="btn" type="button" data-open-advisor>Talk to the Advisor</button>
+  </div>
+</section>
+
 <footer><span><b>PROOF</b></span><span>Dallas, TX &middot; Pre-Launch 2026 &middot; Ask our Focus Advisor (bottom right)</span></footer>
 
 <script>
@@ -72,10 +106,15 @@ document.querySelectorAll('.flavors button').forEach(function(b){
     b.classList.add('on');
   });
 });
+function openAdvisor(){
+  if(window.Chatling&&typeof window.Chatling.open==='function'){window.Chatling.open();return;}
+  window.open('https://share.chatling.ai/s/84Zb36jPd214p73','_blank','noopener');
+}
+document.querySelectorAll('[data-open-advisor]').forEach(function(b){b.addEventListener('click',openAdvisor)});
 var v=document.querySelector('video');
 if(v){v.muted=true;var p=v.play();if(p&&p.catch){p.catch(function(){})}}
 </script>
-<!-- Chatling chatbot (Proof FAQ Assistant) -->
+<!-- Chatling chatbot (Proof Focus Advisor) -->
 <script>window.chtlConfig = { chatbotId: "8736886414" }</script>
 <script async data-id="8736886414" id="chtl-script" type="text/javascript" src="https://chatling.ai/js/embed.js"></script>
 </body>
